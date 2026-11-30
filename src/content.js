@@ -55,6 +55,10 @@ export const CONTENT = {
         "Let internal teams get quick answers on data quality, correlation and summary statistics by building an internal AI agent with a table-query skill, and standardized data-quality checks across 140+ tables in BigQuery SQL.",
         "Unblocked Claude for internal DS/DA teams on previously off-limits GCP data by building an MCP layer serving only aggregated, defined features for monthly product recommendations, with no raw data exposed to Claude.",
         "Built synthetic copies of 140 sensitive tables with Gaussian copulas in PySpark, validated against source distributions.",
+        "Unblocked Claude for an 8-person DS/DA team on previously off-limits GCP health data by building an MCP layer serving only aggregated features with clear definitions, powering monthly product recommendations with no raw data exposed.",
+        "Shaped Galaxy Watch and Ring feature proposals for Samsung Health by synthesizing 30+ peer-reviewed wearable studies into business insights and slide decks for internal R&D stakeholders, earning their buy-in on product direction.",
+        "Enabled a Samsung-hosted case competition with zero real user health data exposed by generating synthetic datasets in PySpark from Gaussian copulas across 140 tables in 13 clusters, validated by matched marginals and Spearman correlations.",
+        "Defined data inclusion criteria for Samsung Health modeling by engineering table-level quality features and profiling distributions across 140+ tables, flagging which data to include or exclude for each product proposal.",
       ],
     },
     {
@@ -66,11 +70,12 @@ export const CONTENT = {
       bullets: [
         "Replaced an OpenAI LLM with a fine-tuned XLM-RoBERTa served as an in-house AWS endpoint (S3, Lambda, ECR, CircleCI, ArgoCD, Helm), cutting annual cost by $2K+ at matching GPT-labeled accuracy on 3M+ records.",
         "Shipped NLP language detection on 5M+ records, raising language-filtered search precision from 40% to about 99%.",
-        "Defined a Share of Voice metric and led its analysis with Engineering and Analytics across 4 platforms and 7M+ users using unsupervised clustering, showing the C-suite 8% SoV in fitness vs 30% in footwear; presented at SXSW 2026.",
         "Kept Share of Voice current by running it as a scheduled AWS EventBridge cron job and monitoring cluster drift every 2 weeks to flag when the clusters need retraining.",
+        "Improved creator search relevance for brands by shipping NLP language detection across 5M+ records, raising precision on language-filtered queries from 40% to ~99% and fixing results that were mostly wrong-language.",
+        "Replaced an OpenAI LLM with a fine-tuned XLM-RoBERTa model for brand classification over 3M+ records, matching GPT-labeled accuracy at $2K+ lower annual cost, served as an in-house AWS endpoint (S3, Lambda, ECR).",
+        "Owned ML systems end to end, from preprocessing and modeling through deployment and production scaling, by building CI/CD pipelines (CircleCI, ArgoCD) and Helm-packaged services that let models ship reliably to production.",
       ],
     },
-    {
       role:   "Research Analyst",
       org:    "Government of Canada",
       logo:    import.meta.env.BASE_URL + "logos/gov.jpg",
@@ -79,6 +84,10 @@ export const CONTENT = {
       bullets: [
         "Shaped federal cost-benefit policy by testing cost differences across 44 production systems with mixed-effects regression and Tukey HSD (p < 0.01); acknowledged in an upcoming government research publication.",
         "Informed federal funding decisions by building React and Power BI dashboards on crop production and energy cost across 44 systems, supporting a program that secured continued budget and expanded to 189,000+ farmers.",
+        "Informed federal funding decisions by building React dashboards on crop production and energy cost across 44 systems with federal stakeholders, supporting a program that secured continued budget and expanded to 189,000+ farmers.",
+        "Built mixed-effects models with Tukey HSD post-hoc tests to identify significant differences (p < 0.001) across 100+ observations from 44 production systems, informing cost-benefit recommendations for federal policy.",
+        "Conducted literature review of energy efficiency and crop production research, informing statistical methodology and experimental design for federal analysis; contributions acknowledged in upcoming government research publication.",
+        "Guided AAFC research program budget decisions on fertilizer use by translating mixed-effects results into reports and presentations on the cost and profitability of fertilizer treatments for federal stakeholders.",
       ],
     },
     {
@@ -121,6 +130,24 @@ export const CONTENT = {
       ],
       links: {
         repo: "https://github.com/luongvincent/pickleball-sim",
+      title:       "Atlas: AI Earnings Call Explainer",
+      metric:      { display: "93.8%", label: "answer correctness with CAG (vs. 62.5% RAG)", fill: 0.938 },
+      description: "Turns earnings call transcripts into plain-language explanations for beginner investors, with every cited quote checked against the transcript. A hand-verified RAG vs. cache-augmented generation (CAG) experiment raised correctness from 62.5% to 93.8% at 6x the tokens, tracing RAG's errors to retrieval misses.",
+      tags:        ["LangChain", "Pinecone", "Groq", "MLflow", "FastAPI", "Next.js"],
+      bullets: [
+        "Grounded Q&A over ~1,600 transcript chunks: speaker-level chunking with section metadata, local embeddings in Pinecone, and retrieval tuned to filter low-information turns and reserve Q&A context.",
+        "Cut hallucinated sources by verifying every LLM-cited quote against the transcript (one resample, then refusal), traced in MLflow.",
+        "Eval: 24 answerable + 6 out-of-scope questions, LLM judge, bootstrap CIs; both approaches declined all 6 out-of-scope questions.",
+        "Tailors tone and depth to a risk profile from a 5-question onboarding, plus price charts, risk stats and ETF holdings for 15 stocks and 30 ETFs.",
+      ],
+      charts: [
+        { title: "Answer correctness (LLM-judged, n=24)", rows: [
+          { label: "RAG",                   fill: 0.625, text: "62.5%" },
+          { label: "Full-transcript (CAG)", fill: 0.938, text: "93.8%" },
+        ] },
+      ],
+      links: {
+        repo: "https://github.com/luongvincent/atlas",
         demo: "",
       },
     },
