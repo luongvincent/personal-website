@@ -52,13 +52,10 @@ export const CONTENT = {
       url:    "https://research.samsung.com/srca",
       dates:  "Sep 2026 — Present · Vancouver, BC",
       bullets: [
-        "Let internal teams get quick answers on data quality, correlation and summary statistics by building an internal AI agent with a table-query skill, and standardized data-quality checks across 140+ tables in BigQuery SQL.",
-        "Unblocked Claude for internal DS/DA teams on previously off-limits GCP data by building an MCP layer serving only aggregated, defined features for monthly product recommendations, with no raw data exposed to Claude.",
-        "Built synthetic copies of 140 sensitive tables with Gaussian copulas in PySpark, validated against source distributions.",
         "Unblocked Claude for an 8-person DS/DA team on previously off-limits GCP health data by building an MCP layer serving only aggregated features with clear definitions, powering monthly product recommendations with no raw data exposed.",
-        "Shaped Galaxy Watch and Ring feature proposals for Samsung Health by synthesizing 30+ peer-reviewed wearable studies into business insights and slide decks for internal R&D stakeholders, earning their buy-in on product direction.",
+        "Let internal teams get quick answers on data quality, correlation and summary statistics by building an internal AI agent with a table-query skill, and standardized data-quality checks across 140+ tables in BigQuery SQL.",
         "Enabled a Samsung-hosted case competition with zero real user health data exposed by generating synthetic datasets in PySpark from Gaussian copulas across 140 tables in 13 clusters, validated by matched marginals and Spearman correlations.",
-        "Defined data inclusion criteria for Samsung Health modeling by engineering table-level quality features and profiling distributions across 140+ tables, flagging which data to include or exclude for each product proposal.",
+        "Shaped Galaxy Watch and Ring feature proposals for Samsung Health by synthesizing 30+ peer-reviewed wearable studies into business insights and slide decks for internal R&D stakeholders, earning their buy-in on product direction.",
       ],
     },
     {
@@ -68,14 +65,13 @@ export const CONTENT = {
       url:    "https://later.com",
       dates:  "Jan 2026 — Aug 2026 · Vancouver, BC",
       bullets: [
-        "Replaced an OpenAI LLM with a fine-tuned XLM-RoBERTa served as an in-house AWS endpoint (S3, Lambda, ECR, CircleCI, ArgoCD, Helm), cutting annual cost by $2K+ at matching GPT-labeled accuracy on 3M+ records.",
-        "Shipped NLP language detection on 5M+ records, raising language-filtered search precision from 40% to about 99%.",
-        "Kept Share of Voice current by running it as a scheduled AWS EventBridge cron job and monitoring cluster drift every 2 weeks to flag when the clusters need retraining.",
         "Improved creator search relevance for brands by shipping NLP language detection across 5M+ records, raising precision on language-filtered queries from 40% to ~99% and fixing results that were mostly wrong-language.",
         "Replaced an OpenAI LLM with a fine-tuned XLM-RoBERTa model for brand classification over 3M+ records, matching GPT-labeled accuracy at $2K+ lower annual cost, served as an in-house AWS endpoint (S3, Lambda, ECR).",
+        "Kept Share of Voice current by running it as a scheduled AWS EventBridge cron job and monitoring cluster drift every 2 weeks to flag when the clusters need retraining.",
         "Owned ML systems end to end, from preprocessing and modeling through deployment and production scaling, by building CI/CD pipelines (CircleCI, ArgoCD) and Helm-packaged services that let models ship reliably to production.",
       ],
     },
+    {
       role:   "Research Analyst",
       org:    "Government of Canada",
       logo:    import.meta.env.BASE_URL + "logos/gov.jpg",
@@ -84,10 +80,8 @@ export const CONTENT = {
       bullets: [
         "Shaped federal cost-benefit policy by testing cost differences across 44 production systems with mixed-effects regression and Tukey HSD (p < 0.01); acknowledged in an upcoming government research publication.",
         "Informed federal funding decisions by building React and Power BI dashboards on crop production and energy cost across 44 systems, supporting a program that secured continued budget and expanded to 189,000+ farmers.",
-        "Informed federal funding decisions by building React dashboards on crop production and energy cost across 44 systems with federal stakeholders, supporting a program that secured continued budget and expanded to 189,000+ farmers.",
-        "Built mixed-effects models with Tukey HSD post-hoc tests to identify significant differences (p < 0.001) across 100+ observations from 44 production systems, informing cost-benefit recommendations for federal policy.",
-        "Conducted literature review of energy efficiency and crop production research, informing statistical methodology and experimental design for federal analysis; contributions acknowledged in upcoming government research publication.",
         "Guided AAFC research program budget decisions on fertilizer use by translating mixed-effects results into reports and presentations on the cost and profitability of fertilizer treatments for federal stakeholders.",
+        "Conducted literature review of energy efficiency and crop production research, informing statistical methodology and experimental design for federal analysis.",
       ],
     },
     {
@@ -121,24 +115,28 @@ export const CONTENT = {
     {
       title:       "Pickleball Sim: GPU Physics for RL",
       metric:      { display: "190x",    label: "faster environment steps" },
-      description: "A 2D pickleball simulator in NVIDIA Warp, calibrated to tracked ball video by differentiating through the physics (trajectory error cut 93%, 163 to 11.2 mm, on synthetic footage) and used to train a PPO agent.",
-      tags:        ["NVIDIA Warp", "PPO", "OpenCV", "Differentiable Simulation", "Python"],
+      description: "A 2D pickleball simulator in NVIDIA Warp, calibrated to tracked ball video by differentiating through the physics (trajectory error cut 93%, 163 to 11.2 mm, on synthetic footage), used to train PPO agents and test whether calibration changes what a policy learns.",
+      tags:        ["NVIDIA Warp", "PPO", "Imitation Learning", "OpenCV", "Differentiable Simulation", "Python"],
       bullets: [
-        "Moved the RL environment into a single Warp kernel: env steps 1.3K to 250K/s and PPO training 39 to 12 min, checked against a reference env on CPU and GPU.",
+        "Moved the RL environment into a single Warp kernel: env steps ~190x faster and PPO training 39 to 12 min per 1M steps, checked against a reference env on CPU and GPU.",
         "Calibrated drag and restitution with Warp autodiff and Adam against OpenCV-tracked trajectories.",
-        "Sim-to-sim transfer on calibrated physics: calibrated-trained agents returned 100% of serves in 5 of 5 seeds; 4 of 5 uncalibrated-trained agents scored 0%.",
+        "Sim-to-sim transfer: on the calibrated sim, all 5 calibrated-trained seeds returned 100% of serves; 4 of 5 uncalibrated-trained seeds scored 0% (Mann-Whitney p = 0.008).",
+        "Behavioral cloning matched the PPO expert (100%) from as few as 3 demo episodes; PPO fine-tuned from the clone started at 100%, where PPO from scratch needed 295K-541K steps to reach 99%.",
       ],
       links: {
         repo: "https://github.com/luongvincent/pickleball-sim",
+      },
+    },
+    {
       title:       "Atlas: AI Earnings Call Explainer",
       metric:      { display: "93.8%", label: "answer correctness with CAG (vs. 62.5% RAG)", fill: 0.938 },
       description: "Turns earnings call transcripts into plain-language explanations for beginner investors, with every cited quote checked against the transcript. A hand-verified RAG vs. cache-augmented generation (CAG) experiment raised correctness from 62.5% to 93.8% at 6x the tokens, tracing RAG's errors to retrieval misses.",
-      tags:        ["LangChain", "Pinecone", "Groq", "MLflow", "FastAPI", "Next.js"],
+      tags:        ["FastAPI", "Postgres", "LangChain", "Pinecone", "Groq", "MLflow", "Next.js"],
       bullets: [
-        "Grounded Q&A over ~1,600 transcript chunks: speaker-level chunking with section metadata, local embeddings in Pinecone, and retrieval tuned to filter low-information turns and reserve Q&A context.",
-        "Cut hallucinated sources by verifying every LLM-cited quote against the transcript (one resample, then refusal), traced in MLflow.",
-        "Eval: 24 answerable + 6 out-of-scope questions, LLM judge, bootstrap CIs; both approaches declined all 6 out-of-scope questions.",
-        "Tailors tone and depth to a risk profile from a 5-question onboarding, plus price charts, risk stats and ETF holdings for 15 stocks and 30 ETFs.",
+        "Grounded Q&A over earnings calls for 15 stocks: speaker-level chunking with section metadata and local embeddings in Pinecone.",
+        "Transcript quote checks caught 11% misquotes (20/186), with one resample before refusal, traced in MLflow.",
+        "Eval: 24 answerable + 6 out-of-scope questions, LLM judge, paired bootstrap CIs (CAG gain +31 pts, CI excludes 0); CAG cited the right evidence on 23/24 vs 14/24, and both declined all 6 out-of-scope questions.",
+        "Tailors tone and depth to a risk profile from a 5-question onboarding; async API with row-level security, rate limiting and 89 automated tests.",
       ],
       charts: [
         { title: "Answer correctness (LLM-judged, n=24)", rows: [
@@ -148,33 +146,33 @@ export const CONTENT = {
       ],
       links: {
         repo: "https://github.com/luongvincent/atlas",
-        demo: "",
+        demo: "https://www.atlasaiexplainer.com/",
       },
     },
     {
-      title:       "Atlas: AI Earnings Call Explainer",
-      metric:      { display: "93.8%",   label: "answer correctness with cache-augmented generation", fill: 0.938 },
-      description: "Plain-language earnings call explanations for beginner investors, with citations checked word for word against the transcript. Async FastAPI + Postgres API with MLflow tracing and 89 automated tests.",
-      tags:        ["FastAPI", "Postgres", "LangChain", "Pinecone", "MLflow", "Next.js"],
+      title:       "Running Habit Retention: Lapse & Win-Back",
+      metric:      { display: "2.9x",    label: "lapse rate in the top-risk decile vs. base rate" },
+      description: "Product data science on 36K Strava runners (3.8M athlete-weeks, 2019-2020): showed no inactivity threshold works as a churn cutoff (79% of 8-week-inactive runners return), built a lapse-risk survival model, designed a win-back A/B test, and diagnosed a null lockdown effect.",
+      tags:        ["Python", "SQL (DuckDB)", "Survival Analysis", "A/B Testing", "CUPED", "Difference-in-Differences"],
       bullets: [
-        "Transcript quote checks caught 11% misquotes (20/186), with one resample before refusal.",
-        "Cache-augmented generation beat RAG on answer correctness, 93.8% vs 62.5% (bootstrap CI excludes 0), at 6x the tokens, on a hand-verified eval judged by an LLM.",
+        "Cox model on Jan-Feb behaviour: top-risk decile lapses at 50.6% vs a 17.6% base rate, top 20% of scores captures 46% of lapses, test C-index 0.716 vs 0.683 for the best single-feature rule.",
+        "Win-back test design on the top-20% risk segment detects a 3.5 pp drop at 80% power; CUPED cuts variance 29% overall but only ~6% in the targeted segment, confirmed by 4,000 simulated A/A and A/B tests.",
+        "Staggered difference-in-differences on COVID lockdowns: +3.4 pp [-4.3, +10.1], but failed pre-trends and a UK leave-one-out (+0.2 pp) make it a diagnosed null.",
       ],
       links: {
-        repo: "https://github.com/luongvincent/atlas",
-        demo: "https://www.atlasaiexplainer.com/",
+        repo: "https://github.com/luongvincent/running-habit-retention",
       },
     },
     {
       title:       "Criteo Uplift: Ad Incrementality",
       metric:      { display: "46x", label: "ad effectiveness overstatement caught" },
-      description: "Causal analysis of a 14M-user randomized ad experiment. Caught a 37-46x overstatement of ad effectiveness and a hidden assignment bias that shifted the effect ~25%, then used doubly-robust and X-learner uplift models to find the top 10% of users driving most incremental value (7x higher conversion lift).",
-      tags:        ["Python", "econml", "Causal Inference", "Uplift Modeling", "A/B Testing"],
+      description: "Causal analysis of a 14M-user randomized ad experiment. Caught a 37-46x overstatement of ad effectiveness and a hidden assignment bias that shifted the effect ~25%, then used doubly-robust and X-learner uplift models to find the top 10% of users driving most incremental value (6-7x the average conversion lift).",
+      tags:        ["Python", "econml", "Causal Inference", "Uplift Modeling", "Off-Policy Evaluation", "A/B Testing"],
       bullets: [
         "Verified randomization first: sample ratio mismatch and covariate balance checks.",
         "Cross-checked the ATE with three covariate-adjusted estimators and compared exposure- vs assignment-based estimates.",
         "Compared S-, T-, X- and DR-learners by Qini curves and decile effects.",
-        "Split-sample testing showed the policy cutoff was never stable, so the ranking is more trustworthy than any single threshold.",
+        "Scored targeting policies with doubly robust off-policy evaluation on 5.6M held-out users: no policy beat treating everyone, and the top-10% rule tied it only under per-user billing, so the billing model decides the answer.",
       ],
       links: {
         repo: "https://github.com/luongvincent/criteo-causal-inference",
@@ -188,9 +186,10 @@ export const CONTENT = {
       description: "A game-knowledge assistant over 686 chunks with a LangGraph corrective-RAG loop. Its relevance grader was distilled from a hosted 20B model into a LoRA-tuned Qwen3-0.6B that matches it on hand-labeled data.",
       tags:        ["PyTorch", "PEFT/LoRA", "ONNX Runtime", "LangGraph", "Pinecone", "FastAPI"],
       bullets: [
+        "Audited the 30-question golden set before evaluating: only 7/30 reference answers matched the data, so references were rewritten and earlier scores withdrawn.",
         "Fine-tuned Qwen3-0.6B on a single 6GB GPU; targeted data raised recall from 0.57 to 0.89.",
         "ONNX export matched 220/220 predictions and cut benchmarked CPU p50 latency from 673 to 308 ms; INT8 was rejected because F1 fell to 0.82.",
-        "Ablation showed corrective RAG did not beat plain RAG on this knowledge base. The live demo still uses the hosted grader.",
+        "Ablation: plain RAG was more faithful than CRAG (0.911 vs 0.787) and refused out-of-scope questions about as well. The live demo still uses the hosted grader.",
       ],
       links: {
         repo: "https://github.com/luongvincent/tft-set17-faq-chatbot",
